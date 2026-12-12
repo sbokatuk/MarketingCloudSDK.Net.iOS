@@ -4,7 +4,7 @@
 # <Framework>-<version>/<xcframework slice>. Regenerate with build/UpdateChecksums.sh after a
 # version bump; a hash that changes for an UNCHANGED version is the tampering event these pins
 # exist to catch.
-MarketingCloudSDK-11.0.2/ios-arm64 d458c2c055390d31fc4d4fdd204e1342d9db29db15ae300255fb10dda3c17da5
-MarketingCloudSDK-11.0.2/ios-arm64_x86_64-simulator 8a3fbbbccf782ccca8ff299a6676a7a9e3e571f986cd317ed35d16f857e6d3ee
-AppGroupSDK-1.0.0/ios-arm64 7d0596cb7bfb2b2933ee0863c60b24c6f1eb57cfff00d458016ae62215ae1e25
-AppGroupSDK-1.0.0/ios-arm64_x86_64-simulator 7ca4d055452186e870822e57b0358dbd18a24570524c5cd0d104b9183508c2a9
+MarketingCloudSDK-12.0.0/ios-arm64 2b20e1847a0b819455be981a243063eb01daa9ea4b42babfac34044629d7240b
+MarketingCloudSDK-12.0.0/ios-arm64_x86_64-simulator 0d8d20a9cad7f8e164ad3aee7a79570384f771efd08832fcd15b1a560a6c2686
+AppGroupSDK-2.0.0/ios-arm64 fd74e7d62a3365e5fb4374f40fdaeea5c2d862b72b58d23cfc867f1edca9d218
+AppGroupSDK-2.0.0/ios-arm64_x86_64-simulator b7150299d8cda3800b0d21a052109fff49584e162887ef206e40684b683f3e90

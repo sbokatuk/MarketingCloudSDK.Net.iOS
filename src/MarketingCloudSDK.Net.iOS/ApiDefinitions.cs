@@ -2,7 +2,7 @@
 // ApiDefinitions.cs
 //
 // Hand-maintained .NET for iOS binding for the Salesforce Marketing Cloud
-// MobilePush framework (MarketingCloudSDK) 11.0.2.
+// MobilePush framework (MarketingCloudSDK) 12.0.0.
 //
 // Ported from the 8.1.3-era binding by diffing the native headers (the ObjC
 // MobilePushSDK categories and MarketingCloudSDK-Swift.h). This file is never
@@ -180,6 +180,21 @@ namespace MarketingCloudSDK
 		// -(void)sfmc_handleTraceEvent:(SFMCSdkTraceEvent * _Nonnull)traceEvent;
 		[Export("sfmc_handleTraceEvent:")]
 		void HandleTraceEvent(SFMCSdkTraceEvent traceEvent);
+
+		[Export("sfmc_handleInboxStatusUpdateEvent:")]
+		void HandleInboxStatusUpdateEvent(SFMCSdkInboxStatusUpdateEvent statusUpdateEvent);
+
+		[Export("sfmc_handleInboxMigrationCompleted:")]
+		void HandleInboxMigrationCompleted(SFMCSdkInboxMigrationCompleted inboxMigrationCompletedEvent);
+
+		[Export("sfmc_handleInboxDataRequestEvent:")]
+		void HandleInboxDataRequestEvent(SFMCSdkInboxDataRequestEvent inboxDataRequestEvent);
+
+		[Export("sfmc_handleInboxDataProcessedCompletedEvent:")]
+		void HandleInboxDataProcessedCompletedEvent(SFMCSdkInboxDataProcessedEvent inboxDataProcessedEvent);
+
+		[Export("sfmc_handleInboxAnalyticsEvent:")]
+		void HandleInboxAnalyticsEvent(SFMCSdkInboxAnalyticsEvent analyticsEvent);
 	}
 
 	// @interface Intelligence (MobilePushSDK)
@@ -194,10 +209,6 @@ namespace MarketingCloudSDK
 		// -(NSString * _Nullable)sfmc_piIdentifier;
 		[NullAllowed, Export("sfmc_piIdentifier")]
 		string GetPiIdentifier();
-
-		// -(void)sfmc_trackMessageOpened:(NSDictionary * _Nonnull)inboxMessage;
-		[Export("sfmc_trackMessageOpened:")]
-		void TrackMessageOpened(NSDictionary<NSString, NSObject> inboxMessage);
 
 		// -(void)sfmc_trackPageViewWithURL:(NSString * _Nonnull)url title:(NSString * _Nullable)title item:(NSString * _Nullable)item search:(NSString * _Nullable)search;
 		[Export("sfmc_trackPageViewWithURL:title:item:search:")]
@@ -227,96 +238,11 @@ namespace MarketingCloudSDK
 		NSDictionary OrderDictionary(string orderNumber, NSNumber shipping, NSNumber discount, NSDictionary cartDictionary);
 	}
 
-	// @interface InboxMessages (MobilePushSDK)
-	[Category]
-	[BaseType(typeof(MobilePushSDK))]
-	interface MobilePushSDK_InboxMessages
-	{
-		// -(NSArray * _Nullable)sfmc_getAllMessages;
-		[NullAllowed, Export("sfmc_getAllMessages")]
-		NSDictionary<NSString, NSObject>[] AllMessages ();
-
-		// -(NSArray * _Nullable)sfmc_getUnreadMessages;
-		[NullAllowed, Export("sfmc_getUnreadMessages")]
-		NSDictionary<NSString, NSObject>[] UnreadMessages ();
-
-		// -(NSArray * _Nullable)sfmc_getReadMessages;
-		[NullAllowed, Export("sfmc_getReadMessages")]
-		NSDictionary<NSString, NSObject>[] ReadMessages ();
-
-		// -(NSArray * _Nullable)sfmc_getDeletedMessages;
-		[NullAllowed, Export("sfmc_getDeletedMessages")]
-		NSDictionary<NSString, NSObject>[] DeletedMessages ();
-
-		// -(NSUInteger)sfmc_getAllMessagesCount;
-		[Export("sfmc_getAllMessagesCount")]
-		nuint AllMessagesCount ();
-
-		// -(NSUInteger)sfmc_getUnreadMessagesCount;
-		[Export("sfmc_getUnreadMessagesCount")]
-		nuint UnreadMessagesCount ();
-
-		// -(NSUInteger)sfmc_getReadMessagesCount;
-		[Export("sfmc_getReadMessagesCount")]
-		nuint ReadMessagesCount ();
-
-		// -(NSUInteger)sfmc_getDeletedMessagesCount;
-		[Export("sfmc_getDeletedMessagesCount")]
-		nuint DeletedMessagesCount ();
-
-		// -(BOOL)sfmc_markMessageRead:(NSDictionary * _Nonnull)messageDictionary;
-		[Export("sfmc_markMessageRead:")]
-		bool MarkMessageRead(NSDictionary<NSString, NSObject> messageDictionary);
-
-		// -(BOOL)sfmc_markMessageDeleted:(NSDictionary * _Nonnull)messageDictionary;
-		[Export("sfmc_markMessageDeleted:")]
-		bool MarkMessageDeleted(NSDictionary<NSString, NSObject> messageDictionary);
-
-		// -(BOOL)sfmc_markMessageWithIdRead:(NSString * _Nonnull)messageId;
-		[Export("sfmc_markMessageWithIdRead:")]
-		bool MarkMessageRead(string messageId);
-
-		// -(BOOL)sfmc_markMessageWithIdDeleted:(NSString * _Nonnull)messageId;
-		[Export("sfmc_markMessageWithIdDeleted:")]
-		bool MarkMessageDeleted(string messageId);
-
-		// -(BOOL)sfmc_markAllMessagesRead;
-		[Export("sfmc_markAllMessagesRead")]
-		bool MarkAllMessagesRead ();
-
-		// -(BOOL)sfmc_markAllMessagesDeleted;
-		[Export("sfmc_markAllMessagesDeleted")]
-		bool MarkAllMessagesDeleted ();
-
-		// -(BOOL)sfmc_refreshMessages;
-		[Export("sfmc_refreshMessages")]
-		bool RefreshMessages ();
-	}
-
-	interface IMarketingCloudSDKLocationDelegate
-	{
-	}
-
-	// @protocol MarketingCloudSDKLocationDelegate <NSObject>
-	[Protocol, Model]
-	[BaseType(typeof(NSObject))]
-	interface MarketingCloudSDKLocationDelegate
-	{
-		// @required -(BOOL)sfmc_shouldShowLocationMessage:(NSDictionary * _Nonnull)message forRegion:(NSDictionary * _Nonnull)region;
-		[Abstract]
-		[Export("sfmc_shouldShowLocationMessage:forRegion:"), EventArgs("MarketingCloudSDKLocationDelegateShouldShowLocationMessageForRegion")]
-		bool ShouldShowLocationMessageForRegion(NSDictionary message, NSDictionary region);
-	}
-
 	// @interface Location (MobilePushSDK)
 	[Category]
 	[BaseType(typeof(MobilePushSDK))]
 	interface MobilePushSDK_Location
 	{
-		// -(void)sfmc_setLocationDelegate:(id<MarketingCloudSDKLocationDelegate> _Nullable)delegate;
-		[Export("sfmc_setLocationDelegate:")]
-		void SetLocationDelegate([NullAllowed] IMarketingCloudSDKLocationDelegate @delegate);
-
 		// -(void)sfmc_setSFMCSdkLocationDelegate:(id<SFMCSdkLocationDelegate> _Nullable)delegate;
 		[Export("sfmc_setSFMCSdkLocationDelegate:")]
 		void SetSFMCSdkLocationDelegate([NullAllowed] ISFMCSdkLocationDelegate @delegate);
@@ -350,10 +276,6 @@ namespace MarketingCloudSDK
 	[Static]
 	partial interface Constants
 	{
-		// extern NSString *const _Nonnull MarketingCloudSDKInboxMessageKey;
-		[Field("MarketingCloudSDKInboxMessageKey", "__Internal")]
-		NSString MarketingCloudSDKInboxMessageKey { get; }
-
 		// extern NSString *const _Nonnull MarketingCloudSDKErrorDomain;
 		[Field("MarketingCloudSDKErrorDomain", "__Internal")]
 		NSString MarketingCloudSDKErrorDomain { get; }
@@ -369,30 +291,6 @@ namespace MarketingCloudSDK
 		// extern NSNotificationName  _Nonnull const SFMCFoundationRegistrationResponseSucceededNotification;
 		[Field("SFMCFoundationRegistrationResponseSucceededNotification", "__Internal")]
 		NSString SFMCFoundationRegistrationResponseSucceededNotification { get; }
-
-		// extern NSNotificationName  _Nonnull const SFMCFoundationUNNotificationReceivedNotification;
-		[Field("SFMCFoundationUNNotificationReceivedNotification", "__Internal")]
-		NSString SFMCFoundationUNNotificationReceivedNotification { get; }
-
-		// extern NSNotificationName  _Nonnull const SFMCInboxMessagesRefreshCompleteNotification;
-		[Field("SFMCInboxMessagesRefreshCompleteNotification", "__Internal")]
-		NSString SFMCInboxMessagesRefreshCompleteNotification { get; }
-
-		// extern NSNotificationName  _Nonnull const SFMCInboxMessagesNewInboxMessagesNotification;
-		[Field("SFMCInboxMessagesNewInboxMessagesNotification", "__Internal")]
-		NSString SFMCInboxMessagesNewInboxMessagesNotification { get; }
-
-		// extern NSNotificationName  _Nonnull const SFMCInboxMessagesUpdateStatusCompleteNotification;
-		[Field("SFMCInboxMessagesUpdateStatusCompleteNotification", "__Internal")]
-		NSString SFMCInboxMessagesUpdateStatusCompleteNotification { get; }
-
-		// extern NSNotificationName  _Nonnull const SFMCInboxMessagesNotificationHandledNotification;
-		[Field("SFMCInboxMessagesNotificationHandledNotification", "__Internal")]
-		NSString SFMCInboxMessagesNotificationHandledNotification { get; }
-
-		// extern NSNotificationName  _Nonnull const SFMCOpenDirectMessageNotificationHandledNotification;
-		[Field("SFMCOpenDirectMessageNotificationHandledNotification", "__Internal")]
-		NSString SFMCOpenDirectMessageNotificationHandledNotification { get; }
 
 		// extern NSNotificationName  _Nonnull const SFMCLocationDidFixLocationNotification;
 		[Field("SFMCLocationDidFixLocationNotification", "__Internal")]
@@ -482,13 +380,6 @@ namespace MarketingCloudSDK
 		[Export("sfmc_isLocationEnabled")]
 		bool IsLocationEnabled();
 
-		// -(void)sfmc_setInboxEnabled:(BOOL)inboxEnabled;
-		[Export("sfmc_setInboxEnabled:")]
-		void SetInboxEnabled(bool inboxEnabled);
-
-		// -(BOOL)sfmc_isInboxEnabled;
-		[Export("sfmc_isInboxEnabled")]
-		bool IsInboxEnabled();
 	}
 
 	// @interface MarketingCloudSDKConfigBuilder : NSObject
@@ -511,10 +402,6 @@ namespace MarketingCloudSDK
 		[Export("sfmc_setLocationEnabled:")]
 		MarketingCloudSDKConfigBuilder SetLocationEnabled(NSNumber identifier);
 
-		// -(instancetype _Nonnull)sfmc_setInboxEnabled:(NSNumber * _Nonnull)setInboxEnabled;
-		[Export("sfmc_setInboxEnabled:")]
-		MarketingCloudSDKConfigBuilder SetInboxEnabled(NSNumber identifier);
-
 		// -(instancetype _Nonnull)sfmc_setPiAnalyticsEnabled:(NSNumber * _Nonnull)setPiAnalyticsEnabled;
 		[Export("sfmc_setPiAnalyticsEnabled:")]
 		MarketingCloudSDKConfigBuilder SetPiAnalyticsEnabled(NSNumber identifier);
@@ -535,17 +422,10 @@ namespace MarketingCloudSDK
 		[Export("sfmc_setMarketingCloudServerUrl:")]
 		MarketingCloudSDKConfigBuilder SetMarketingCloudServerUrl(string setMarketingCloudServerUrl);
 
-		// -(instancetype _Nonnull)sfmc_setApplicationControlsBadging:(NSNumber * _Nonnull)setApplicationControlsBadging;
-		[Export("sfmc_setApplicationControlsBadging:")]
-		MarketingCloudSDKConfigBuilder SetApplicationControlsBadging(NSNumber identifier);
-
 		// -(instancetype _Nonnull)sfmc_setDelayRegistrationUntilContactKeyIsSet:(NSNumber * _Nonnull)delayRegistrationUntilContactKeyIsSet;
 		[Export("sfmc_setDelayRegistrationUntilContactKeyIsSet:")]
 		MarketingCloudSDKConfigBuilder SetDelayRegistrationUntilContactKeyIsSet(NSNumber identifier);
 
-		// -(instancetype _Nonnull)sfmc_setMarkMessageReadOnInboxNotificationOpen:(NSNumber * _Nonnull)markMessageReadOnInboxNotificationOpen;
-		[Export("sfmc_setMarkMessageReadOnInboxNotificationOpen:")]
-		MarketingCloudSDKConfigBuilder SetMarkMessageReadOnInboxNotificationOpen(NSNumber identifier);
 	}
 
 	// SWIFT_CLASS("_TtC17MarketingCloudSDK30MarketingCloudSDKSelectorUtils")
@@ -610,10 +490,6 @@ namespace MarketingCloudSDK
 		[Export("setLocationEnabled:")]
 		SFMarketingCloudSdkConfigBuilder SetLocationEnabled(bool enabled);
 
-		// -(SFMarketingCloudSdkConfigBuilder * _Nonnull)setInboxEnabled:(BOOL)enabled;
-		[Export("setInboxEnabled:")]
-		SFMarketingCloudSdkConfigBuilder SetInboxEnabled(bool enabled);
-
 		// -(SFMarketingCloudSdkConfigBuilder * _Nonnull)setAnalyticsEnabled:(BOOL)enabled;
 		[Export("setAnalyticsEnabled:")]
 		SFMarketingCloudSdkConfigBuilder SetAnalyticsEnabled(bool enabled);
@@ -626,10 +502,6 @@ namespace MarketingCloudSDK
 		[Export("setUseLegacyPIIdentifier:")]
 		SFMarketingCloudSdkConfigBuilder SetUseLegacyPIIdentifier(bool enabled);
 
-		// -(SFMarketingCloudSdkConfigBuilder * _Nonnull)setApplicationControlsBadging:(BOOL)enabled;
-		[Export("setApplicationControlsBadging:")]
-		SFMarketingCloudSdkConfigBuilder SetApplicationControlsBadging(bool enabled);
-
 		// -(SFMarketingCloudSdkConfigBuilder * _Nonnull)setDelayRegistrationUntilContactKeyIsSet:(BOOL)enabled;
 		[Export("setDelayRegistrationUntilContactKeyIsSet:")]
 		SFMarketingCloudSdkConfigBuilder SetDelayRegistrationUntilContactKeyIsSet(bool enabled);
@@ -637,10 +509,6 @@ namespace MarketingCloudSDK
 		// -(SFMarketingCloudSdkConfigBuilder * _Nonnull)setEnableScreenEntryTracking:(BOOL)enabled;
 		[Export("setEnableScreenEntryTracking:")]
 		SFMarketingCloudSdkConfigBuilder SetEnableScreenEntryTracking(bool enabled);
-
-		// -(SFMarketingCloudSdkConfigBuilder * _Nonnull)setMarkMessageReadOnInboxNotificationOpen:(BOOL)enabled;
-		[Export("setMarkMessageReadOnInboxNotificationOpen:")]
-		SFMarketingCloudSdkConfigBuilder SetMarkMessageReadOnInboxNotificationOpen(bool enabled);
 
 		// -(SFMarketingCloudSdkConfig * _Nonnull)build;
 		[Export("build")]
@@ -733,81 +601,6 @@ namespace MarketingCloudSDK
 		[NullAllowed, Export("signedString")]
 		string SignedString { get; }
 
-		// @required -(NSArray * _Nullable)getAllMessages __attribute__((warn_unused_result("")));
-		[Abstract]
-		[NullAllowed, Export("getAllMessages")]
-		NSDictionary<NSString, NSObject>[] AllMessages();
-
-		// @required -(NSArray * _Nullable)getUnreadMessages __attribute__((warn_unused_result("")));
-		[Abstract]
-		[NullAllowed, Export("getUnreadMessages")]
-		NSDictionary<NSString, NSObject>[] UnreadMessages ();
-
-		// @required -(NSArray * _Nullable)getReadMessages __attribute__((warn_unused_result("")));
-		[Abstract]
-		[NullAllowed, Export("getReadMessages")]
-		NSDictionary<NSString, NSObject>[] ReadMessages ();
-
-		// @required -(NSArray * _Nullable)getDeletedMessages __attribute__((warn_unused_result("")));
-		[Abstract]
-		[NullAllowed, Export("getDeletedMessages")]
-		NSDictionary<NSString, NSObject>[] DeletedMessages ();
-
-		// @required -(NSUInteger)getAllMessagesCount __attribute__((warn_unused_result("")));
-		[Abstract]
-		[Export("getAllMessagesCount")]
-		nuint AllMessagesCount { get; }
-
-		// @required -(NSUInteger)getUnreadMessagesCount __attribute__((warn_unused_result("")));
-		[Abstract]
-		[Export("getUnreadMessagesCount")]
-		nuint UnreadMessagesCount { get; }
-
-		// @required -(NSUInteger)getReadMessagesCount __attribute__((warn_unused_result("")));
-		[Abstract]
-		[Export("getReadMessagesCount")]
-		nuint ReadMessagesCount { get; }
-
-		// @required -(NSUInteger)getDeletedMessagesCount __attribute__((warn_unused_result("")));
-		[Abstract]
-		[Export("getDeletedMessagesCount")]
-		nuint DeletedMessagesCount { get; }
-
-		// @required -(BOOL)markMessageRead:(NSDictionary * _Nonnull)messageDictionary __attribute__((warn_unused_result("")));
-		[Abstract]
-		[Export("markMessageRead:")]
-		bool MarkMessageRead(NSDictionary<NSString, NSObject> messageDictionary);
-
-		// @required -(BOOL)markMessageDeleted:(NSDictionary * _Nonnull)messageDictionary __attribute__((warn_unused_result("")));
-		[Abstract]
-		[Export("markMessageDeleted:")]
-		bool MarkMessageDeleted(NSDictionary<NSString, NSObject> messageDictionary);
-
-		// @required -(BOOL)markMessageWithIdReadWithMessageId:(NSString * _Nonnull)messageId __attribute__((warn_unused_result("")));
-		[Abstract]
-		[Export("markMessageWithIdReadWithMessageId:")]
-		bool MarkMessageRead(string messageId);
-
-		// @required -(BOOL)markMessageWithIdDeletedWithMessageId:(NSString * _Nonnull)messageId __attribute__((warn_unused_result("")));
-		[Abstract]
-		[Export("markMessageWithIdDeletedWithMessageId:")]
-		bool MarkMessageDeleted(string messageId);
-
-		// @required -(BOOL)markAllMessagesRead __attribute__((warn_unused_result("")));
-		[Abstract]
-		[Export("markAllMessagesRead")]
-		bool MarkAllMessagesRead ();
-
-		// @required -(BOOL)markAllMessagesDeleted __attribute__((warn_unused_result("")));
-		[Abstract]
-		[Export("markAllMessagesDeleted")]
-		bool MarkAllMessagesDeleted ();
-
-		// @required -(BOOL)refreshMessages __attribute__((warn_unused_result("")));
-		[Abstract]
-		[Export("refreshMessages")]
-		bool RefreshMessages ();
-
 		// @required -(BOOL)setPiIdentifier:(NSString * _Nullable)identifier __attribute__((warn_unused_result("")));
 		[Abstract]
 		[Export("setPiIdentifier:")]
@@ -817,11 +610,6 @@ namespace MarketingCloudSDK
 		[Abstract]
 		[NullAllowed, Export("piIdentifier")]
 		string PiIdentifier { get; }
-
-		// @required -(void)trackMessageOpened:(NSDictionary * _Nonnull)inboxMessage;
-		[Abstract]
-		[Export("trackMessageOpened:")]
-		void TrackMessageOpened(NSDictionary<NSString, NSObject> inboxMessage);
 
 		// @required -(void)trackPageViewWithUrl:(NSString * _Nonnull)url title:(NSString * _Nullable)title item:(NSString * _Nullable)item search:(NSString * _Nullable)search;
 		[Abstract]
@@ -923,15 +711,6 @@ namespace MarketingCloudSDK
 		[Export("isLocationEnabled")]
 		bool IsLocationEnabled { get; }
 
-		// @required -(void)setInboxEnabled:(BOOL)inboxEnabled;
-		[Abstract]
-		[Export("setInboxEnabled:")]
-		void SetInboxEnabled(bool inboxEnabled);
-
-		// @required -(BOOL)isInboxEnabled __attribute__((warn_unused_result("")));
-		[Abstract]
-		[Export("isInboxEnabled")]
-		bool IsInboxEnabled { get; }
 	}
 
 	// SWIFT_CLASS_NAMED("MarketingCloudSdk")
@@ -1093,74 +872,6 @@ namespace MarketingCloudSDK
 		[Export("locationEnabled")]
 		bool LocationEnabled { get; set; }
 
-		// -(BOOL)isInboxEnabled __attribute__((warn_unused_result("")));
-		[Export("isInboxEnabled")]
-		bool IsInboxEnabled { get; }
-
-		// -(void)setInboxEnabled:(BOOL)inboxEnabled;
-		[Export("setInboxEnabled:")]
-		void SetInboxEnabled(bool inboxEnabled);
-
-		// -(NSArray * _Nullable)getAllMessages __attribute__((warn_unused_result("")));
-		[NullAllowed, Export("getAllMessages")]
-		NSDictionary<NSString, NSObject>[] AllMessages();
-
-		// -(NSArray * _Nullable)getUnreadMessages __attribute__((warn_unused_result("")));
-		[NullAllowed, Export("getUnreadMessages")]
-		NSDictionary<NSString, NSObject>[] UnreadMessages ();
-
-		// -(NSArray * _Nullable)getReadMessages __attribute__((warn_unused_result("")));
-		[NullAllowed, Export("getReadMessages")]
-		NSDictionary<NSString, NSObject>[] ReadMessages ();
-
-		// -(NSArray * _Nullable)getDeletedMessages __attribute__((warn_unused_result("")));
-		[NullAllowed, Export("getDeletedMessages")]
-		NSDictionary<NSString, NSObject>[] DeletedMessages ();
-
-		// -(NSUInteger)getAllMessagesCount __attribute__((warn_unused_result("")));
-		[Export("getAllMessagesCount")]
-		nuint AllMessagesCount { get; }
-
-		// -(NSUInteger)getUnreadMessagesCount __attribute__((warn_unused_result("")));
-		[Export("getUnreadMessagesCount")]
-		nuint UnreadMessagesCount { get; }
-
-		// -(NSUInteger)getReadMessagesCount __attribute__((warn_unused_result("")));
-		[Export("getReadMessagesCount")]
-		nuint ReadMessagesCount { get; }
-
-		// -(NSUInteger)getDeletedMessagesCount __attribute__((warn_unused_result("")));
-		[Export("getDeletedMessagesCount")]
-		nuint DeletedMessagesCount { get; }
-
-		// -(BOOL)markMessageRead:(NSDictionary * _Nonnull)messageDictionary __attribute__((warn_unused_result("")));
-		[Export("markMessageRead:")]
-		bool MarkMessageRead(NSDictionary<NSString, NSObject> messageDictionary);
-
-		// -(BOOL)markMessageDeleted:(NSDictionary * _Nonnull)messageDictionary __attribute__((warn_unused_result("")));
-		[Export("markMessageDeleted:")]
-		bool MarkMessageDeleted(NSDictionary<NSString, NSObject> messageDictionary);
-
-		// -(BOOL)markMessageWithIdReadWithMessageId:(NSString * _Nonnull)messageId __attribute__((warn_unused_result("")));
-		[Export("markMessageWithIdReadWithMessageId:")]
-		bool MarkMessageRead(string messageId);
-
-		// -(BOOL)markMessageWithIdDeletedWithMessageId:(NSString * _Nonnull)messageId __attribute__((warn_unused_result("")));
-		[Export("markMessageWithIdDeletedWithMessageId:")]
-		bool MarkMessageDeleted(string messageId);
-
-		// -(BOOL)markAllMessagesRead __attribute__((warn_unused_result("")));
-		[Export("markAllMessagesRead")]
-		bool MarkAllMessagesRead ();
-
-		// -(BOOL)markAllMessagesDeleted __attribute__((warn_unused_result("")));
-		[Export("markAllMessagesDeleted")]
-		bool MarkAllMessagesDeleted ();
-
-		// -(BOOL)refreshMessages __attribute__((warn_unused_result("")));
-		[Export("refreshMessages")]
-		bool RefreshMessages ();
-
 		// -(BOOL)setPiIdentifier:(NSString * _Nullable)identifier __attribute__((warn_unused_result("")));
 		[Export("setPiIdentifier:")]
 		bool SetPiIdentifier([NullAllowed] string identifier);
@@ -1168,10 +879,6 @@ namespace MarketingCloudSDK
 		// -(NSString * _Nullable)piIdentifier __attribute__((warn_unused_result("")));
 		[NullAllowed, Export("piIdentifier")]
 		string PiIdentifier { get; }
-
-		// -(void)trackMessageOpened:(NSDictionary * _Nonnull)inboxMessage;
-		[Export("trackMessageOpened:")]
-		void TrackMessageOpened(NSDictionary<NSString, NSObject> inboxMessage);
 
 		// -(void)trackPageViewWithUrl:(NSString * _Nonnull)url title:(NSString * _Nullable)title item:(NSString * _Nullable)item search:(NSString * _Nullable)search;
 		[Export("trackPageViewWithUrl:title:item:search:")]

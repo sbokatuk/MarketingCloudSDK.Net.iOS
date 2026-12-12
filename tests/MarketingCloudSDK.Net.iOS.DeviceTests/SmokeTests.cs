@@ -144,6 +144,9 @@ public static class SmokeTests
             var sdk = MobilePushSDK.SharedInstance
                 ?? throw new InvalidOperationException("MobilePushSDK.sharedInstance returned null.");
 
+            if (!sdk.RespondsToSelector(new ObjCRuntime.Selector("sfmc_handleInboxDataRequestEvent:")))
+                throw new InvalidOperationException("MobilePush 12 is missing its inbox data request selector.");
+
             // Read-side category selectors; none require a registered device.
             Reporter($"push enabled: {sdk.IsPushEnabled}");
             Reporter($"sdk state: {sdk.SDKState ?? "(null)"}");

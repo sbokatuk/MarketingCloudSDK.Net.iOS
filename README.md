@@ -3,10 +3,10 @@
 [![NuGet](https://img.shields.io/nuget/v/MarketingCloudSDK.Net.iOS?label=nuget)](https://www.nuget.org/packages/MarketingCloudSDK.Net.iOS)
 [![release](https://github.com/sbokatuk/MarketingCloudSDK.Net.iOS/actions/workflows/release.yml/badge.svg)](https://github.com/sbokatuk/MarketingCloudSDK.Net.iOS/actions/workflows/release.yml)
 [![Targets: net8.0 | net9.0 | net10.0](https://img.shields.io/badge/targets-net8.0%20%7C%20net9.0%20%7C%20net10.0-512BD4)](#installing)
-[![MarketingCloudSDK 11.0.2](https://img.shields.io/badge/MarketingCloudSDK-11.0.2-099DFD)](https://github.com/salesforce-marketingcloud/MarketingCloudSDK-iOS/releases)
+[![MarketingCloudSDK 12.0.0](https://img.shields.io/badge/MarketingCloudSDK-12.0.0-099DFD)](https://github.com/salesforce-marketingcloud/MarketingCloudSDK-iOS/releases)
 [![Licence: MIT AND BSD-3-Clause](https://img.shields.io/badge/licence-MIT%20AND%20BSD--3--Clause-orange)](#licence)
 
-**.NET for iOS bindings for the Salesforce Marketing Cloud MobilePush framework (`MarketingCloudSDK`) — push registration, inbox, in-app messages and location messaging — at the v11 Unified SDK generation.**
+**.NET for iOS bindings for the Salesforce Marketing Cloud MobilePush framework (`MarketingCloudSDK`) — push registration, inbox, in-app messages and location messaging — at the v12 Unified SDK generation.**
 
 ```sh
 dotnet add package MarketingCloudSDK.Net.iOS
@@ -58,14 +58,14 @@ The SFMC SDK core (`SFMCSDK.Net.iOS`) and the AppGroupSDK payload (`MarketingClo
 
 | Package | Wraps | Depends on | What it is for |
 | --- | --- | --- | --- |
-| `MarketingCloudSDK.Net.iOS` | `MarketingCloudSDK.xcframework` 11.0.2 | `SFMCSDK.Net.iOS`, `MarketingCloudSDK.Net.AppGroupSDK.iOS` | Push registration, inbox, in-app messages, location |
-| `MarketingCloudSDK.Net.AppGroupSDK.iOS` | `AppGroupSDK.xcframework` 1.0.0 | — | Payload-only: the internal app-group storage layer v11 requires; no API projected |
+| `MarketingCloudSDK.Net.iOS` | `MarketingCloudSDK.xcframework` 12.0.0 | `SFMCSDK.Net.iOS`, `MarketingCloudSDK.Net.AppGroupSDK.iOS` | Push registration, inbox, in-app messages, location |
+| `MarketingCloudSDK.Net.AppGroupSDK.iOS` | `AppGroupSDK.xcframework` 2.0.0 | — | Payload-only: the internal app-group storage layer v12 requires; no API projected |
 
-Versions are `<MarketingCloudSDK version>.<binding revision>` — `11.0.2.3` is MarketingCloudSDK 11.0.2, binding revision 3. Both packages version together; AppGroupSDK's own native line (1.0.0) is pinned in `Directory.Build.props`.
+Versions are `<MarketingCloudSDK version>.<binding revision>` — `12.0.0.1` is MarketingCloudSDK 12.0.0, binding revision 3. Both packages version together; AppGroupSDK's own native line (2.0.0) is pinned in `Directory.Build.props`.
 
 ## What is bound, and how
 
-**By hand, never by Sharpie**, descending from the hand-curated 8.x binding, ported to 11.0.2 by header diff and verified with a bidirectional selector-parity check (every selector in all ten headers bound, no stale selectors). The packed binding passes live smoke tests on a simulator — all three frameworks load together and a module-configured initialization is accepted by the core with its module roster intact.
+The binding follows the Objective-C headers in the vendor XCFramework. MobilePush 12 routes inbox operations through the SFMC core. Applications using the legacy message getters, read/delete methods, inbox notifications or inbox configuration setters must migrate before upgrading. For location messages use `SetSFMCSdkLocationDelegate`. The current core dependency is `SFMCSDK.Net.iOS` 5.0.0.1.
 
 What changed at v11, for consumers of the old 8.x packages:
 
@@ -77,7 +77,7 @@ What changed at v11, for consumers of the old 8.x packages:
 ## Installing
 
 ```xml
-<PackageReference Include="MarketingCloudSDK.Net.iOS" Version="11.0.2.3" />
+<PackageReference Include="MarketingCloudSDK.Net.iOS" Version="12.0.0.1" />
 ```
 
 Target frameworks: `net8.0-ios18.0`, `net9.0-ios18.0`, `net10.0-ios26.0`. Floor: **iOS 12.2**.
@@ -108,7 +108,7 @@ Nothing native is committed. Salesforce commits the built xcframeworks into the 
 
 ```sh
 ./build/FetchXcFrameworks.sh          # populate ./libs, checksum-verified
-./build/BuildNugets.sh                # packs 11.0.2.3 into ./artifacts
+./build/BuildNugets.sh                # packs 12.0.0.1 into ./artifacts
 dotnet test tests/MarketingCloudSDK.Net.iOS.PackageTests
 ```
 
@@ -118,7 +118,7 @@ dotnet test tests/MarketingCloudSDK.Net.iOS.PackageTests
 
 ```sh
 dotnet test tests/MarketingCloudSDK.Net.iOS.PackageTests
-./.github/scripts/run-simulator-tests.sh 11.0.2.3 net9.0-ios18.0
+./.github/scripts/run-simulator-tests.sh 12.0.0.1 net9.0-ios18.0
 ```
 
 The simulator tests run without credentials on purpose: all three frameworks load (each probed by a real exported ObjC class name), a module-configured `initializeSdk` is accepted and the core's module roster still reports `pushfeature` with a parseable per-module shape, and the `MobilePushSDK` category surface answers.

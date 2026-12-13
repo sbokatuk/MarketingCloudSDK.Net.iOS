@@ -13,24 +13,25 @@
       the sibling SFMCSDK.Net.iOS repository, so src/Sfmc.Binding.props and the build scripts
       stay a one-file port between the two.
     -->
-    <SfmcNativeVersion>11.0.2</SfmcNativeVersion>
-    <SfmcBindingRevision>3</SfmcBindingRevision>
+    <SfmcNativeVersion>12.0.0</SfmcNativeVersion>
+    <SfmcBindingRevision>1</SfmcBindingRevision>
     <VersionPrefix>$(SfmcNativeVersion).$(SfmcBindingRevision)</VersionPrefix>
 
     <!--
-      AppGroupSDK is the internal framework MobilePush v11 requires (the package manifests
-      declare MarketingCloud-AppGroupSDK ~> 1.0.0), on its own version line and in its own
+      AppGroupSDK is the internal framework MobilePush v12 requires (the package manifests
+      declare MarketingCloud-AppGroupSDK ~> 2.0.0), on its own version line and in its own
       repository (salesforce-marketingcloud/app-group-internal-sdk). It ships from this
       repository as a payload-only sibling package.
     -->
-    <SfmcAppGroupVersion>1.0.0</SfmcAppGroupVersion>
+    <SfmcInboxVersion>1.0.0</SfmcInboxVersion>
+    <SfmcAppGroupVersion>2.0.0</SfmcAppGroupVersion>
 
     <!--
       The SFMC SDK core the MobilePush module plugs into, taken as the sibling repository's NuGet
-      package - mirroring how the native package manifests depend on sfmc-sdk-ios (~> 4.0.1,
+      package - mirroring how the native package manifests depend on sfmc-sdk-ios (~> 5.0.0,
       which is exactly what this pin's first three components wrap).
     -->
-    <SfmcCorePackageVersion>4.0.1.2</SfmcCorePackageVersion>
+    <SfmcCorePackageVersion>5.0.0.1</SfmcCorePackageVersion>
   </PropertyGroup>
 
   <PropertyGroup>

@@ -9,8 +9,8 @@ public sealed record SmokeTest(string Name, Func<Task> Execute);
 
 /// <summary>
 /// Drives the real, packed bindings on a real iOS runtime. No credentials: the configuration below
-/// points at no tenant, so nothing registers anywhere - what is being proven is that all three
-/// native frameworks (MarketingCloudSDK, its AppGroupSDK payload sibling and the SFMCSDK dependency)
+/// points at no tenant, so nothing registers anywhere - what is being proven is that all four
+/// native frameworks (MarketingCloudSDK, InboxFeatureSDK, AppGroupSDK and SFMCSDK)
 /// load together, that the ObjC surface answers, and that a module-configured initialization is
 /// accepted by the core with its module roster structurally intact.
 ///
@@ -30,7 +30,7 @@ public static class SmokeTests
 
     public static readonly SmokeTest[] All =
     [
-        new("all_three_frameworks_load", () =>
+        new("all_four_frameworks_load", () =>
         {
             // Class lookups by ObjC runtime name - a missing or mis-stripped framework fails here
             // with a null class handle rather than three checks later.
@@ -41,7 +41,7 @@ public static class SmokeTests
             // payload-only). This probe used to guess "AGSAppGroupCoordinator" and, on not finding
             // it, log that the name was not a contract and continue - which meant the framework
             // could have been absent entirely and the check would still have passed.
-            foreach (var cls in new[] { "MobilePushSDK", "SFMCSdk", "SFMCAppDeviceInfo" })
+            foreach (var cls in new[] { "MobilePushSDK", "SFMCSdk", "SFMCAppDeviceInfo", "SFInboxFeatureConfigBuilder" })
             {
                 if (ObjCRuntime.Class.GetHandle(cls) == IntPtr.Zero)
                 {
@@ -66,6 +66,7 @@ public static class SmokeTests
                 .Build();
 
             var config = new SFMCSdkConfigBuilder()
+                .SetInboxFeature(new SFInboxFeatureConfigBuilder().SetUnreadMessageBadgeEnabled(false).Build())
                 .SetPushFeature(pushConfig)
                 .Build();
 
@@ -143,6 +144,9 @@ public static class SmokeTests
         {
             var sdk = MobilePushSDK.SharedInstance
                 ?? throw new InvalidOperationException("MobilePushSDK.sharedInstance returned null.");
+
+            if (!sdk.RespondsToSelector(new ObjCRuntime.Selector("sfmc_handleInboxDataRequestEvent:")))
+                throw new InvalidOperationException("MobilePush 12 is missing its inbox data request selector.");
 
             // Read-side category selectors; none require a registered device.
             Reporter($"push enabled: {sdk.IsPushEnabled}");

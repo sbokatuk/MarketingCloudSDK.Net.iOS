@@ -3,10 +3,20 @@
   <PropertyGroup>
     <SfmcFramework>MarketingCloudSDK</SfmcFramework>
     <SfmcPackageId>MarketingCloudSDK.Net.iOS</SfmcPackageId>
-    <Description>.NET for iOS bindings for the Salesforce Marketing Cloud MobilePush framework (MarketingCloudSDK) - push registration, inbox, in-app messages and location messaging - at the v11 Unified SDK generation. Successor to the sfmc-net-bindings-mobile packages.</Description>
+    <Description>.NET for iOS bindings for the Salesforce Marketing Cloud MobilePush framework (MarketingCloudSDK) - push registration, inbox, in-app messages and location messaging - at the v12 Unified SDK generation. Successor to the sfmc-net-bindings-mobile packages.</Description>
   </PropertyGroup>
 
   <Import Project="../Sfmc.Binding.props" />
+
+  <ItemGroup>
+    <NativeReference Include="../../libs/InboxFeatureSDK.xcframework">
+      <Kind>Framework</Kind>
+      <SmartLink>False</SmartLink>
+      <Frameworks>Foundation UIKit</Frameworks>
+      <LinkerFlags>-ObjC</LinkerFlags>
+    </NativeReference>
+    <None Include="../../licenses/InboxFeatureSDK-LICENSE.md" Pack="true" PackagePath="licenses/" />
+  </ItemGroup>
 
   <ItemGroup>
     <!--

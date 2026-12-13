@@ -15,6 +15,7 @@ prop() {
 
 MC_VERSION="$(prop SfmcNativeVersion)"
 AG_VERSION="$(prop SfmcAppGroupVersion)"
+INBOX_VERSION="$(prop SfmcInboxVersion)"
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -41,6 +42,7 @@ pin() {
 }
 
 pin MarketingCloudSDK-iOS "$MC_VERSION" MarketingCloudSDK MarketingCloudSDK
+pin inbox-feature-sdk-ios "$INBOX_VERSION" Frameworks InboxFeatureSDK
 pin app-group-internal-sdk "$AG_VERSION" AppGroupSDK AppGroupSDK
 
 mv "$out" build/checksums.txt

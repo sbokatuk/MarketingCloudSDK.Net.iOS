@@ -23,6 +23,7 @@
       repository (salesforce-marketingcloud/app-group-internal-sdk). It ships from this
       repository as a payload-only sibling package.
     -->
+    <SfmcInboxVersion>1.0.0</SfmcInboxVersion>
     <SfmcAppGroupVersion>2.0.0</SfmcAppGroupVersion>
 
     <!--

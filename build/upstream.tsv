@@ -31,4 +31,5 @@
 # group	label	kind	pin	locator	confirm	source
 MobilePush iOS	MarketingCloudSDK-iOS	github-tag	SfmcNativeVersion	salesforce-marketingcloud/MarketingCloudSDK-iOS	https://github.com/salesforce-marketingcloud/MarketingCloudSDK-iOS/archive/refs/tags/v{version}.zip
 MobilePush iOS	app-group-internal-sdk	github-tag	SfmcAppGroupVersion	salesforce-marketingcloud/app-group-internal-sdk	https://github.com/salesforce-marketingcloud/app-group-internal-sdk/archive/refs/tags/v{version}.zip
+MobilePush iOS	inbox-feature-sdk-ios	github-tag	SfmcInboxVersion	salesforce-marketingcloud/inbox-feature-sdk-ios	https://github.com/salesforce-marketingcloud/inbox-feature-sdk-ios/archive/refs/tags/v{version}.zip
 SFMC SDK core	SFMCSDK.Net.iOS	nuget	SfmcCorePackageVersion	SFMCSDK.Net.iOS	-	sbokatuk/SFMCSDK.Net.iOS

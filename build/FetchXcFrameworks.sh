@@ -21,9 +21,10 @@ prop() {
 
 MC_VERSION="${1:-$(prop SfmcNativeVersion)}"
 AG_VERSION="$(prop SfmcAppGroupVersion)"
+INBOX_VERSION="$(prop SfmcInboxVersion)"
 CHECKSUMS="build/checksums.txt"
 
-for v in "$MC_VERSION" "$AG_VERSION"; do
+for v in "$MC_VERSION" "$AG_VERSION" "$INBOX_VERSION"; do
     case "$v" in
         *[!0-9.]*|'') echo "error: invalid version '$v'" >&2; exit 1 ;;
     esac
@@ -67,6 +68,7 @@ fetch() {
 }
 
 fetch MarketingCloudSDK-iOS "$MC_VERSION" MarketingCloudSDK MarketingCloudSDK
+fetch inbox-feature-sdk-ios "$INBOX_VERSION" Frameworks InboxFeatureSDK
 fetch app-group-internal-sdk "$AG_VERSION" AppGroupSDK AppGroupSDK
 
 echo "==> libs/ is ready"

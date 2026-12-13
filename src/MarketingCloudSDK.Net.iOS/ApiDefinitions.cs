@@ -23,6 +23,34 @@ using SFMCSDK;
 
 namespace MarketingCloudSDK
 {
+	// InboxFeatureSDK-Swift.h, v1.0.0. MobilePush v12 configures Inbox as a separate module.
+	[BaseType(typeof(NSObject))]
+	[DisableDefaultCtor]
+	interface SFInboxFeatureConfig : ISFMCSdkModuleConfig
+	{
+		[Export("name")]
+		SFMCSdkModuleName Name { get; }
+
+		[Export("appId")]
+		string AppId { get; }
+
+		[Export("trackScreens")]
+		bool TrackScreens { get; }
+	}
+
+	[BaseType(typeof(NSObject))]
+	interface SFInboxFeatureConfigBuilder
+	{
+		[Export("setMarkMessageReadOnInboxNotificationOpen:")]
+		SFInboxFeatureConfigBuilder SetMarkMessageReadOnInboxNotificationOpen(bool enabled);
+
+		[Export("setUnreadMessageBadgeEnabled:")]
+		SFInboxFeatureConfigBuilder SetUnreadMessageBadgeEnabled(bool enabled);
+
+		[Export("build")]
+		SFInboxFeatureConfig Build();
+	}
+
 	// @interface MobilePushSDK : NSObject
 	[BaseType(typeof(NSObject))]
 	[DisableDefaultCtor]

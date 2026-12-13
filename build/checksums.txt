@@ -6,5 +6,7 @@
 # exist to catch.
 MarketingCloudSDK-12.0.0/ios-arm64 2b20e1847a0b819455be981a243063eb01daa9ea4b42babfac34044629d7240b
 MarketingCloudSDK-12.0.0/ios-arm64_x86_64-simulator 0d8d20a9cad7f8e164ad3aee7a79570384f771efd08832fcd15b1a560a6c2686
+InboxFeatureSDK-1.0.0/ios-arm64 a210460ca8e03bf101232ce18135522a42ba1be6d04c5364cd1fea3d72340f91
+InboxFeatureSDK-1.0.0/ios-arm64_x86_64-simulator a03b4d618fc9a478210583fe6367aabd7c694ed867a95518cd6bee4e7f418966
 AppGroupSDK-2.0.0/ios-arm64 fd74e7d62a3365e5fb4374f40fdaeea5c2d862b72b58d23cfc867f1edca9d218
 AppGroupSDK-2.0.0/ios-arm64_x86_64-simulator b7150299d8cda3800b0d21a052109fff49584e162887ef206e40684b683f3e90

@@ -58,10 +58,10 @@ The SFMC SDK core (`SFMCSDK.Net.iOS`) and the AppGroupSDK payload (`MarketingClo
 
 | Package | Wraps | Depends on | What it is for |
 | --- | --- | --- | --- |
-| `MarketingCloudSDK.Net.iOS` | `MarketingCloudSDK.xcframework` 12.0.0 | `SFMCSDK.Net.iOS`, `MarketingCloudSDK.Net.AppGroupSDK.iOS` | Push registration, inbox, in-app messages, location |
+| `MarketingCloudSDK.Net.iOS` | `MarketingCloudSDK.xcframework` 12.0.0 and `InboxFeatureSDK.xcframework` 1.0.0 | `SFMCSDK.Net.iOS`, `MarketingCloudSDK.Net.AppGroupSDK.iOS` | Push registration, inbox, in-app messages, location |
 | `MarketingCloudSDK.Net.AppGroupSDK.iOS` | `AppGroupSDK.xcframework` 2.0.0 | — | Payload-only: the internal app-group storage layer v12 requires; no API projected |
 
-Versions are `<MarketingCloudSDK version>.<binding revision>` — `12.0.0.1` is MarketingCloudSDK 12.0.0, binding revision 3. Both packages version together; AppGroupSDK's own native line (2.0.0) is pinned in `Directory.Build.props`.
+Versions are `<MarketingCloudSDK version>.<binding revision>` — `12.0.0.1` is MarketingCloudSDK 12.0.0, binding revision 1. Both packages version together; AppGroupSDK's own native line (2.0.0) is pinned in `Directory.Build.props`.
 
 ## What is bound, and how
 
